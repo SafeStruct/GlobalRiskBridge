@@ -32,6 +32,15 @@ if __name__ == "__main__":
     # Define the path to the data
     data_path = os.path.join(repo_root, "data", "bridges_db")
     lsb_path = os.path.join(data_path, "LSB Database_corrected.csv")
+    
+    # Check if the LSB Database file exists, if not, 
+    # use the data from example_data folder that is a subset of the original data
+    if not os.path.exists(lsb_path):
+        data_path = os.path.join(repo_root, "example_data", "bridges_db")
+        lsb_path = os.path.join(data_path, "LSB Database_subset.csv")
+        print("No LSB Database file found in bridges_db folder, using example data from example_data folder")
+    else:
+        print("Using original data from bridges_db folder") 
 
     # Define the output paths
     output_path = os.path.join(data_path, "lsb_OSM_polygons.shp")
@@ -51,26 +60,23 @@ if __name__ == "__main__":
     # Drop rows where ID is nan
     gdf = gdf.dropna(subset=["ID"])
 
-    # # Save the GeoDataFrame to a shapefile
-    # output_path_gdf = os.path.join(data_path, "LSB Database.shp")
-    # gdf.to_file(output_path_gdf)
-
     # Store the initial length of the GeoDataFrame
     initial_len_df = len(gdf)
-
-    # Decrease size of the gdf for testing
-    # gdf = gdf.iloc[:1]
-    # gdf = gdf[gdf["ID"].isin([536])]
+    print("{} bridges found in the database".format(initial_len_df))
+    print("Processing the bridges...")
 
     # Find the OSM lines and polygons for the bridges
     gdf_lines, gdf_polygons = find_OSM_lines_and_polygons(gdf)
 
     # Print the number of processed bridges and check if all bridges have been processed
-    print(len(gdf_lines), initial_len_df)
+    # print(len(gdf_lines), initial_len_df)
     if len(gdf_lines) == initial_len_df:
         print("All bridges have been processed")
     else:
-        print("Some bridges have not been processed")
+        print(f"{len(gdf_lines)}/{initial_len_df} have been processed.")
+        print(f"{initial_len_df - len(gdf_lines)} bridges have not been processed.")
+        print("The following bridges have not been processed:")
+        print(gdf[gdf["ID"].isin(gdf_lines["ID"])])
 
     # Get the exposure of the polygons and lines
     gdf_polygons = get_exposure(gdf_polygons)

@@ -50,7 +50,23 @@ if __name__ == "__main__":
     bridges_db_path = os.path.join(
         data_path, "bridges_db", "LSB Database_corrected.csv"
     )
+    # Check if the bridges db path exists, if not, use the example data from example_data folder
+    if not os.path.exists(bridges_db_path):
+        data_path_example = os.path.join(repo_root, "example_data", "bridges_db")
+        bridges_db_path = os.path.join(data_path_example, "LSB Database_subset.csv")
+        print("No bridges db file found in bridges_db folder, using example data from example_data folder")
+    else:
+        print("Using original data from bridges_db folder")
+    
     exposure_path = os.path.join(data_path, "bridges_db", "lsb_OSM_lines.csv")
+    # Check if the exposure path exists, if not, use the example data from example_data folder
+    if not os.path.exists(exposure_path):
+        data_path_example = os.path.join(repo_root, "example_data", "bridges_db")
+        exposure_path = os.path.join(data_path_example, "lsb_OSM_lines.csv")
+        print("No exposure file found in bridges_db folder, using example data from example_data folder")
+    else:
+        print("Using original data from bridges_db folder")
+    
     subsidence_path = os.path.join(data_path, "zonal_stats", "bridges_subsidence.csv")
     landslides_path = os.path.join(data_path, "zonal_stats", "bridges_landslides.csv")
 

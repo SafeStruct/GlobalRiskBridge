@@ -24,10 +24,20 @@ if __name__ == "__main__":
     # Define the path to the data
     data_path = os.path.join(repo_root, "data", "bridges_db")
 
-    # Define the output paths
+    # Define the input paths
     input_path_shp_poly = os.path.join(data_path, "lsb_OSM_polygons.shp")
     input_path_shp_lines = os.path.join(data_path, "lsb_OSM_lines.shp")
+    
+    # Check if the input paths exist, if not, use the example data from example_data folder
+    if not os.path.exists(input_path_shp_poly):
+        data_path = os.path.join(repo_root, "example_data", "bridges_db")
+        input_path_shp_poly = os.path.join(data_path, "lsb_OSM_polygons.shp")
+        input_path_shp_lines = os.path.join(data_path, "lsb_OSM_lines.shp")
+        print("No input data found in bridges_db folder, using example data from example_data folder")
+    else:
+        print("Using original data from bridges_db folder")
 
+    # Define the output path
     output_path_shp = os.path.join(data_path, "nbi_segments.shp")
 
     # Define number of sections to divide the line into
@@ -39,11 +49,6 @@ if __name__ == "__main__":
     gdf_poly = gdf_poly.to_crs(epsg=3857)  # Convert to Web Mercator
 
     gdf_lines = gpd.read_file(input_path_shp_lines).set_crs(epsg=4326).to_crs(epsg=3857)
-
-    # TESTING
-    # gdf_poly = gdf_poly.iloc[:2]
-    # gdf_poly = gdf_poly[gdf_poly['ID'].isin([198, 337, 301])]
-    # gdf_poly = gdf_poly[gdf_poly["ID"].isin([22])]
 
     # Add a new column to the GeoDataFrame to store the centerline
     gdf_poly["segments"] = None

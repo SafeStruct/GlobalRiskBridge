@@ -55,6 +55,14 @@ if __name__ == "__main__":
     input_path_shp = os.path.join(
         data_path, "bridges_db", "nbi_segments_centerline.shp"
     )
+    
+    # Check if the input path exists, if not, use the example data from example_data folder
+    if not os.path.exists(input_path_shp):
+        data_path_example = os.path.join(repo_root, "example_data", "bridges_db")
+        input_path_shp = os.path.join(data_path_example, "nbi_segments_centerline.shp")
+        print("No input data found in bridges_db folder, using example data from example_data folder")
+    else:
+        print("Using original data from bridges_db folder")
 
     # Pattern to the shapefile with central lines segmented
     input_path_shp_segment_pattern = input_path_shp.replace(
