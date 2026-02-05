@@ -18,3 +18,5 @@ data/*
 
 # But not the folder itself
 !data/
+
+.cursorignore
